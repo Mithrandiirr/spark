@@ -15,7 +15,7 @@ import {
 } from "@spark/ui/form";
 import { Check } from "lucide-react";
 import { cn } from "@spark/ui";
-import { Button } from "@spark/ui/button";
+import { Button } from "@spark/ui";
 import { FormError } from "@spark/ui/form/form-error";
 import type { Review } from "@prisma/client";
 import { AnimeSchema } from "@spark/api";
@@ -52,14 +52,14 @@ export function ComboboxForm() {
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
-      anime: { title: "", malId: "", imageJpg: "" },
+      anime: { title: "", malId: 0, imageJpg: "" },
       content: "",
       spoiler: false,
       rating: "",
     },
   });
 
-  const handleSearch = (event) => {
+  const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
     setQuery(event.target.value);
   };
 
@@ -73,7 +73,7 @@ export function ComboboxForm() {
     });
   };
 
-  const handleSelect = (anime) => {
+  const handleSelect = (anime: z.infer<typeof AnimeSchema>) => {
     form.setValue("anime", anime);
     form.setValue("anime.title", anime.title);
     console.log(anime);
@@ -101,7 +101,7 @@ export function ComboboxForm() {
               {/* {!isFetching && <div className="text-2xl">Loading...</div>} */}
               {animesSearch && (
                 <div className="flex flex-col gap-2 mt-2 bg-white/5 rounded-md">
-                  {animesSearch.map((anime) => (
+                  {animesSearch.map((anime: z.infer<typeof AnimeSchema>) => (
                     <div
                       key={anime.malId}
                       className="cursor-pointer p-2 flex flex-row gap-2 items-center hover:bg-white/20 rounded-md"
@@ -160,7 +160,7 @@ export function ComboboxForm() {
                 <input
                   type="checkbox"
                   className="mt-2"
-                  {...field}
+                  checked={field.value}
                   onChange={(e) => field.onChange(e.target.checked)}
                 />
                 <FormMessage />
