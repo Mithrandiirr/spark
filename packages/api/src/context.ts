@@ -2,6 +2,7 @@
 
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@spark/auth'
+import type { Session } from 'next-auth'
 import EventEmitter from 'events'
 import * as trpcNext from '@trpc/server/adapters/next'
 // import { NodeHTTPCreateContextFnOptions } from '@trpc/server/dist/adapters/node-http'
@@ -10,7 +11,7 @@ import prisma from '@spark/db'
 
 // import authConfig from '~/auth.config'
 type CreateContextOptions = {
-  session: any | null
+  session: Session | null
 }
 
 export const getServerAuthSession = () => getServerSession(authOptions)
